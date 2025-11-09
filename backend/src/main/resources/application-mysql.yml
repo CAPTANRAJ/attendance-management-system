@@ -1,0 +1,16 @@
+# MySQL profile: --spring.profiles.active=mysql
+# Start MySQL with: docker compose up -d mysql
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/attendance_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:attendance}
+    password: ${DB_PASSWORD:attendance123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
