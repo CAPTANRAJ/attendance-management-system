@@ -1,0 +1,20 @@
+### Java / Maven
+backend/target/
+*.class
+hs_err_pid*
+
+### Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+### IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+### Local env / data
+.env
+*.log
+backend/.m2/
