@@ -24,3 +24,5 @@ app:
     username: admin
     password: admin123
     email: admin@example.com
+  seed:
+    demo-data: false

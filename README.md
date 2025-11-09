@@ -2,7 +2,7 @@
 
 A complete attendance system for generic **members**: login accounts (ADMIN / USER), member management, daily attendance marking, dashboard statistics, filtered reports, and CSV export.
 
-Built with **Java Spring Boot + MySQL** on the backend and **React (Vite)** on the frontend, following the [Superpowers](https://github.com/obra/superpowers) workflow — spec in `docs/superpowers/specs/`, TDD-built plan in `docs/superpowers/plans/`, 21 backend tests (RED → GREEN).
+Built with **Java Spring Boot + MySQL** on the backend and **React (Vite)** on the frontend, following the [Superpowers](https://github.com/obra/superpowers) workflow — spec in `docs/superpowers/specs/`, TDD-built plan in `docs/superpowers/plans/`, 23 backend tests (RED → GREEN).
 
 ## Features
 
@@ -20,7 +20,7 @@ Built with **Java Spring Boot + MySQL** on the backend and **React (Vite)** on t
 | Backend | Java 17+ (runs on JDK 25), Spring Boot 3.5.16, Spring Web / Security / Data JPA / Validation, JJWT 0.12.6, Lombok 1.18.48 |
 | Database | **MySQL 8** (the requested/production DB) via the `mysql` Spring profile; **H2** for zero-setup local dev & tests |
 | Frontend | React 19, Vite 7, react-router-dom 7 |
-| Tests | JUnit 5 + Spring Test/MockMvc on H2 (21 tests); frontend verified with `npm run build` |
+| Tests | JUnit 5 + Spring Test/MockMvc on H2 (23 tests); frontend verified with `npm run build` |
 
 ## Project structure
 
@@ -66,6 +66,8 @@ Open http://localhost:5173 and log in with the seeded admin:
 
 Override the seed with env vars `APP_ADMIN_USERNAME`, `APP_ADMIN_PASSWORD`, `APP_ADMIN_EMAIL`. Set a real `JWT_SECRET` (32+ characters) outside local dev — the default in `application.yml` is dev-only.
 
+**Demo data:** on startup, if the database has no members, the app seeds 8 demo members (`M001`–`M008`, groups Alpha/Beta/Gamma) with attendance for the last 14 days excluding Sundays (~96 records), so the dashboard and reports are meaningful immediately. Disable with env var `APP_SEED_DEMO_DATA=false`.
+
 ### Option B — MySQL (as requested for production)
 
 ```powershell
@@ -99,12 +101,12 @@ Errors are JSON: `{timestamp, status, error, message, path}` — 400 validation,
 
 ```powershell
 cd backend
-.\mvnw.cmd test                    # 21 tests: services (TDD) + MockMvc security/API
+.\mvnw.cmd test                    # 23 tests: services (TDD) + MockMvc security/API
 cd ..\frontend
 npm run build                      # production build check
 ```
 
-Coverage highlights: duplicate registration/member fields → 409, BCrypt hashing, wrong-password 401, same-day re-mark updates (no duplicates), inactive member marking rejected, dashboard % with zero records, report filters, CSV contents, 401 without token, 403 for USER creating members/deleting records.
+Coverage highlights: duplicate registration/member fields → 409, BCrypt hashing, wrong-password 401, same-day re-mark updates (no duplicates), inactive member marking rejected, dashboard % with zero records, report filters, CSV contents, 401 without token, 403 for USER creating members/deleting records, demo seeder creates data once and is idempotent.
 
 ## Superpowers (OpenCode)
 

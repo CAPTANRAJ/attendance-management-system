@@ -32,3 +32,6 @@ app:
     username: ${APP_ADMIN_USERNAME:admin}
     password: ${APP_ADMIN_PASSWORD:admin123}
     email: ${APP_ADMIN_EMAIL:admin@example.com}
+  seed:
+    # Populate an empty DB with demo members + 14 days of attendance on startup.
+    demo-data: ${APP_SEED_DEMO_DATA:true}
